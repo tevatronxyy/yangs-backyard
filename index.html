@@ -7,84 +7,119 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Oswald', sans-serif; background-color: #121212; color: #e5e5e5; }
+        body { font-family: 'Oswald', sans-serif; background-color: #0a0a0a; color: #e5e5e5; }
         .rustic-font { font-family: 'Special Elite', cursive; }
-        .wood-texture {
-            background-color: #1a130e;
-            background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
-        }
-        input, select { background: #262626; border: 1px solid #444; color: white; padding: 8px; }
+        input, select { background: #1a1a1a; border: 1px solid #3f3f46; color: white; padding: 10px; border-radius: 4px; }
+        input:focus, select:focus { border-color: #ea580c; outline: none; }
     </style>
 </head>
 <body class="bg-zinc-950">
 
-    <nav class="flex justify-between items-center p-6 bg-black border-b border-orange-900">
+    <nav class="flex justify-between items-center p-6 bg-black border-b border-orange-900/50">
         <div class="text-2xl font-bold tracking-tighter text-orange-600 uppercase">Yang's <span class="text-white">BackYard</span></div>
-        <div class="rustic-font text-xs text-orange-200 hidden md:block">Est. 2026 • Live from the Pit</div>
+        <div class="rustic-font text-xs text-orange-200 hidden md:block">Precision Fire & Smoke</div>
     </nav>
 
-    <!-- Calculator Section -->
-    <section class="max-w-4xl mx-auto my-12 p-8 bg-zinc-900 border border-orange-900/30 rounded-sm shadow-2xl">
-        <h2 class="text-3xl uppercase text-orange-500 mb-6 border-b border-orange-900 pb-2">Pitmaster's Smoke Calculator</h2>
+    <section class="max-w-5xl mx-auto my-12 p-8 bg-zinc-900 border border-orange-900/20 rounded-sm shadow-2xl">
+        <div class="flex items-center space-x-4 mb-8 border-b border-orange-900/30 pb-4">
+            <h2 class="text-3xl uppercase text-orange-500">Pitmaster's Calculator</h2>
+            <span class="bg-orange-900/30 text-orange-400 text-[10px] px-2 py-1 rounded uppercase tracking-widest">v2.0</span>
+        </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="flex flex-col">
-                <label class="text-xs uppercase mb-2 text-zinc-400">Select Meat</label>
-                <select id="meatType" class="rounded-sm outline-none focus:border-orange-500">
-                    <option value="1.5">Brisket (Low & Slow)</option>
-                    <option value="1.2">Pork Butt (Pulled Pork)</option>
-                    <option value="0.75">Spare Ribs</option>
-                    <option value="0.5">Whole Chicken</option>
+                <label class="text-[10px] uppercase mb-2 text-zinc-500 font-bold tracking-widest">Select Protein</label>
+                <select id="meatType">
+                    <option value="1.5" data-target="203">Brisket (Full Packer)</option>
+                    <option value="1.2" data-target="205">Pork Butt (Pulled)</option>
+                    <option value="0.8" data-target="195">Pork Ribs (St. Louis)</option>
+                    <option value="0.6" data-target="165">Whole Chicken</option>
+                    <option value="0.4" data-target="135">Tri-Tip (Medium Rare)</option>
                 </select>
             </div>
             
             <div class="flex flex-col">
-                <label class="text-xs uppercase mb-2 text-zinc-400">Weight (lbs)</label>
-                <input type="number" id="weight" value="10" class="rounded-sm outline-none focus:border-orange-500">
+                <label class="text-[10px] uppercase mb-2 text-zinc-500 font-bold tracking-widest">Weight (lbs)</label>
+                <input type="number" id="weight" value="10" step="0.5">
             </div>
 
-            <div class="flex flex-end items-end">
-                <button onclick="calculateSmoke()" class="w-full bg-orange-700 hover:bg-orange-600 text-white font-bold py-2 uppercase transition">Calculate</button>
+            <div class="flex flex-col">
+                <label class="text-[10px] uppercase mb-2 text-zinc-500 font-bold tracking-widest">Pit Temp (°F)</label>
+                <select id="pitTemp">
+                    <option value="1.1">225°F (Low & Slow)</option>
+                    <option value="1.0" selected>250°F (The Standard)</option>
+                    <option value="0.85">275°F (Hot & Fast)</option>
+                    <option value="0.7">300°F (Turbo)</option>
+                </select>
+            </div>
+
+            <div class="flex items-end">
+                <button onclick="calculateSmoke()" class="w-full bg-orange-700 hover:bg-orange-600 text-white font-bold py-3 uppercase transition-all shadow-lg shadow-orange-900/20">
+                    Run the Numbers
+                </button>
             </div>
         </div>
 
-        <div id="result" class="mt-8 p-6 bg-black/50 border-l-4 border-orange-600 hidden">
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <p class="text-zinc-500 uppercase text-[10px]">Estimated Cook Time</p>
-                    <p id="timeOutput" class="text-3xl font-bold text-white">--</p>
+        <div id="result" class="mt-12 hidden transition-all duration-500">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-1 border-t border-zinc-800 pt-8">
+                
+                <div class="p-4 text-center">
+                    <p class="text-zinc-500 uppercase text-[10px] mb-1">Total Estimated Time</p>
+                    <p id="timeOutput" class="text-4xl font-bold text-white">--</p>
                 </div>
-                <div>
-                    <p class="text-zinc-500 uppercase text-[10px]">Recommended Wood</p>
-                    <p id="woodOutput" class="text-xl text-orange-400">--</p>
+
+                <div class="p-4 text-center bg-orange-900/10 border-x border-zinc-800">
+                    <p class="text-zinc-500 uppercase text-[10px] mb-1 italic">Pull at Internal Temp</p>
+                    <p id="targetOutput" class="text-4xl font-bold text-orange-500">--</p>
                 </div>
+
+                <div class="p-4 text-center">
+                    <p class="text-zinc-500 uppercase text-[10px] mb-1">Wood Selection</p>
+                    <p id="woodOutput" class="text-2xl text-zinc-200">--</p>
+                </div>
+
             </div>
-            <p class="mt-4 text-xs italic text-zinc-500">*Times vary by pit temp. Always cook to internal temp, not time!</p>
+
+            <div class="mt-8 p-4 bg-zinc-800/30 rounded border border-zinc-700/50 text-center">
+                <p class="text-xs text-zinc-400 rustic-font">
+                    "Cook to probe tenderness, not just the clock. Every piece of meat is different."
+                </p>
+            </div>
         </div>
     </section>
 
-    <footer class="wood-texture py-8 text-center border-t border-orange-900/50">
-        <p class="text-zinc-500 text-sm">&copy; 2026 Yang's BackYard BBQ</p>
-    </footer>
-
     <script>
         function calculateSmoke() {
-            const rate = document.getElementById('meatType').value;
-            const weight = document.getElementById('weight').value;
-            const meatName = document.getElementById('meatType').options[document.getElementById('meatType').selectedIndex].text;
+            const meatSelect = document.getElementById('meatType');
+            const weight = parseFloat(document.getElementById('weight').value);
+            const tempModifier = parseFloat(document.getElementById('pitTemp').value);
             
-            const totalHours = rate * weight;
+            // Get base hours per lb and target temp from selected option
+            const baseRate = parseFloat(meatSelect.value);
+            const targetTemp = meatSelect.options[meatSelect.selectedIndex].getAttribute('data-target');
+            const meatName = meatSelect.options[meatSelect.selectedIndex].text;
+
+            // Calculate adjusted time
+            const totalHours = (baseRate * weight) * tempModifier;
             const hours = Math.floor(totalHours);
             const minutes = Math.round((totalHours - hours) * 60);
 
-            let wood = "Hickory or Oak";
+            // Wood Logic
+            let wood = "Oak or Hickory";
             if(meatName.includes("Pork")) wood = "Apple or Cherry";
             if(meatName.includes("Chicken")) wood = "Maple or Pecan";
-            if(meatName.includes("Brisket")) wood = "Post Oak or Mesquite";
+            if(meatName.includes("Brisket")) wood = "Post Oak";
+            if(meatName.includes("Tri-Tip")) wood = "Red Oak";
 
+            // Update UI
             document.getElementById('timeOutput').innerText = `${hours}h ${minutes}m`;
+            document.getElementById('targetOutput').innerText = `${targetTemp}°F`;
             document.getElementById('woodOutput').innerText = wood;
-            document.getElementById('result').classList.remove('hidden');
+            
+            // Show result with animation
+            const resDiv = document.getElementById('result');
+            resDiv.classList.remove('hidden');
+            resDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     </script>
 </body>

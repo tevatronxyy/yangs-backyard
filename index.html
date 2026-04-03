@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yang's BackYard | BBQ Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Oswald', sans-serif; background-color: #121212; color: #e5e5e5; }
+        .rustic-font { font-family: 'Special Elite', cursive; }
+        .wood-texture {
+            background-color: #1a130e;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+        }
+        input, select { background: #262626; border: 1px solid #444; color: white; padding: 8px; }
+    </style>
+</head>
+<body class="bg-zinc-950">
+
+    <nav class="flex justify-between items-center p-6 bg-black border-b border-orange-900">
+        <div class="text-2xl font-bold tracking-tighter text-orange-600 uppercase">Yang's <span class="text-white">BackYard</span></div>
+        <div class="rustic-font text-xs text-orange-200 hidden md:block">Est. 2026 • Live from the Pit</div>
+    </nav>
+
+    <!-- Calculator Section -->
+    <section class="max-w-4xl mx-auto my-12 p-8 bg-zinc-900 border border-orange-900/30 rounded-sm shadow-2xl">
+        <h2 class="text-3xl uppercase text-orange-500 mb-6 border-b border-orange-900 pb-2">Pitmaster's Smoke Calculator</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex flex-col">
+                <label class="text-xs uppercase mb-2 text-zinc-400">Select Meat</label>
+                <select id="meatType" class="rounded-sm outline-none focus:border-orange-500">
+                    <option value="1.5">Brisket (Low & Slow)</option>
+                    <option value="1.2">Pork Butt (Pulled Pork)</option>
+                    <option value="0.75">Spare Ribs</option>
+                    <option value="0.5">Whole Chicken</option>
+                </select>
+            </div>
+            
+            <div class="flex flex-col">
+                <label class="text-xs uppercase mb-2 text-zinc-400">Weight (lbs)</label>
+                <input type="number" id="weight" value="10" class="rounded-sm outline-none focus:border-orange-500">
+            </div>
+
+            <div class="flex flex-end items-end">
+                <button onclick="calculateSmoke()" class="w-full bg-orange-700 hover:bg-orange-600 text-white font-bold py-2 uppercase transition">Calculate</button>
+            </div>
+        </div>
+
+        <div id="result" class="mt-8 p-6 bg-black/50 border-l-4 border-orange-600 hidden">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <p class="text-zinc-500 uppercase text-[10px]">Estimated Cook Time</p>
+                    <p id="timeOutput" class="text-3xl font-bold text-white">--</p>
+                </div>
+                <div>
+                    <p class="text-zinc-500 uppercase text-[10px]">Recommended Wood</p>
+                    <p id="woodOutput" class="text-xl text-orange-400">--</p>
+                </div>
+            </div>
+            <p class="mt-4 text-xs italic text-zinc-500">*Times vary by pit temp. Always cook to internal temp, not time!</p>
+        </div>
+    </section>
+
+    <footer class="wood-texture py-8 text-center border-t border-orange-900/50">
+        <p class="text-zinc-500 text-sm">&copy; 2026 Yang's BackYard BBQ</p>
+    </footer>
+
+    <script>
+        function calculateSmoke() {
+            const rate = document.getElementById('meatType').value;
+            const weight = document.getElementById('weight').value;
+            const meatName = document.getElementById('meatType').options[document.getElementById('meatType').selectedIndex].text;
+            
+            const totalHours = rate * weight;
+            const hours = Math.floor(totalHours);
+            const minutes = Math.round((totalHours - hours) * 60);
+
+            let wood = "Hickory or Oak";
+            if(meatName.includes("Pork")) wood = "Apple or Cherry";
+            if(meatName.includes("Chicken")) wood = "Maple or Pecan";
+            if(meatName.includes("Brisket")) wood = "Post Oak or Mesquite";
+
+            document.getElementById('timeOutput').innerText = `${hours}h ${minutes}m`;
+            document.getElementById('woodOutput').innerText = wood;
+            document.getElementById('result').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
